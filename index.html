@@ -4601,6 +4601,354 @@ window.weddingFallbacks = (() => { let cache = null; return () => { if (cache) r
     </div>
   </div>
 </section>
+<!-- ===== Weather & Venue (inserted block) ===== -->
+<section id="weather" class="section weather-section" aria-labelledby="weatherHeading">
+  <div class="section-shell">
+    <header class="section-heading reveal">
+      <p class="eyebrow" lang="en">On the Day</p>
+      <h2 id="weatherHeading" lang="en">Weather <i>&amp;</i> Venue</h2>
+      <p>สภาพอากาศวันเสาร์ที่ 9 มกราคม 2570 อำเภอรัตนบุรี จังหวัดสุรินทร์</p>
+    </header>
+
+    <div class="wx-board reveal" id="wxBoard" aria-live="polite">
+      <div class="wx-status">
+        <span class="wx-badge" id="wxBadge">กำลังโหลดข้อมูลสภาพอากาศ</span>
+        <span class="wx-updated" id="wxUpdated"></span>
+      </div>
+
+      <div class="wx-periods">
+        <article class="wx-period" aria-labelledby="wxMorningTitle">
+          <div class="wx-period-head">
+            <span class="wx-icon" id="wxMorningIcon" aria-hidden="true"></span>
+            <div>
+              <h3 id="wxMorningTitle">ช่วงเช้า</h3>
+              <p class="wx-time">06:00–11:00 น. · พิธีสงฆ์ ถึงรดน้ำสังข์</p>
+            </div>
+          </div>
+          <p class="wx-temp" id="wxMorningTemp">–</p>
+          <p class="wx-sky" id="wxMorningSky">&nbsp;</p>
+          <dl class="wx-facts">
+            <div><dt>รู้สึกเหมือน</dt><dd id="wxMorningFeel">–</dd></div>
+            <div><dt id="wxMorningRainLabel">โอกาสฝน</dt><dd id="wxMorningRain">–</dd></div>
+          </dl>
+        </article>
+
+        <article class="wx-period wx-period--noon" aria-labelledby="wxNoonTitle">
+          <div class="wx-period-head">
+            <span class="wx-icon" id="wxNoonIcon" aria-hidden="true"></span>
+            <div>
+              <h3 id="wxNoonTitle">ช่วงเที่ยง</h3>
+              <p class="wx-time">11:30–13:30 น. · ฉลองมงคลสมรส</p>
+            </div>
+          </div>
+          <p class="wx-temp" id="wxNoonTemp">–</p>
+          <p class="wx-sky" id="wxNoonSky">&nbsp;</p>
+          <dl class="wx-facts">
+            <div><dt>รู้สึกเหมือน</dt><dd id="wxNoonFeel">–</dd></div>
+            <div><dt id="wxNoonRainLabel">โอกาสฝน</dt><dd id="wxNoonRain">–</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <p class="wx-note" id="wxNote"></p>
+      <button type="button" class="text-link wx-retry" id="wxRetry" hidden>ลองโหลดอีกครั้ง</button>
+    </div>
+
+    <article class="wx-venue reveal" aria-labelledby="wxVenueTitle">
+      <span class="wx-venue-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h36"/><path d="M9 38V27a15 15 0 0 1 30 0v11"/><path d="M24 12V8"/><path d="M16.5 38V28.5a7.5 7.5 0 0 1 15 0V38"/><path d="M12.6 20.4 9.8 17.6M35.4 20.4l2.8-2.8"/></g></svg>
+      </span>
+      <div class="wx-venue-copy">
+        <h3 id="wxVenueTitle">งานจัดในโดม ไม่มีเครื่องปรับอากาศ</h3>
+        <p>เพื่อให้ทุกท่านสบายตลอดงาน ขอแนะนำการแต่งกายและการเตรียมตัวดังนี้</p>
+        <ul class="wx-tips" id="wxTips">
+          <li>แต่งกายด้วยผ้าเบาสบาย ระบายอากาศได้ดี ในโทน Lavender และ Light Blue</li>
+          <li>ช่วงเช้าอากาศเย็น ผู้สูงอายุอาจมีเสื้อคลุมบางๆ ติดตัวไว้</li>
+          <li>ช่วงเที่ยงอากาศร้อนขึ้น พกพัดหรือผ้าเช็ดหน้า และดื่มน้ำบ่อยๆ</li>
+        </ul>
+        <p class="wx-live-tip" id="wxLiveTip" hidden></p>
+      </div>
+    </article>
+
+    <p class="wx-credit">ข้อมูลสภาพอากาศจาก <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> อัปเดตอัตโนมัติทุกครั้งที่เปิดหน้านี้</p>
+  </div>
+</section>
+
+<style>
+.weather-section{background:radial-gradient(ellipse at 14% 30%,#e3eef7 0%,transparent 55%),radial-gradient(ellipse at 88% 72%,#efe2f3 0%,transparent 58%),linear-gradient(170deg,#f8f5fb,#f3f1fa 60%,#f7f3fa)}
+.weather-section .section-heading > p:last-child{color:var(--muted)}
+.wx-board{max-width:960px;margin:0 auto;padding:clamp(16px,3vw,34px);border:1px solid #ffffffd9;border-radius:clamp(24px,3.6vw,38px);background:linear-gradient(140deg,#fffdfbe6,#f6f1fcb8 62%,#f1f7fdc4);box-shadow:0 24px 70px #5d4a7c1c,inset 0 0 0 5px #fff7}
+.wx-status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:clamp(14px,2.4vw,24px)}
+.wx-badge{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 14px;border-radius:999px;background:#efe6f8;color:#5b3f68;font-size:.84rem;font-weight:700;line-height:1.4}
+.wx-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#b39ad8;flex:none}
+.wx-badge[data-mode="forecast"]{background:#e2eff9;color:#2f5574}
+.wx-badge[data-mode="forecast"]::before{background:#6fb0e3}
+.wx-badge[data-mode="actual"]{background:#f6ecd8;color:#6b4f22}
+.wx-badge[data-mode="actual"]::before{background:#d9ae5c}
+.wx-badge[data-mode="error"]{background:#f6e4e8;color:#7a3e4d}
+.wx-badge[data-mode="error"]::before{background:#c98394}
+.wx-updated{color:var(--muted);font-size:.8rem}
+.wx-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,24px)}
+.wx-period{min-width:0;padding:clamp(16px,2.6vw,26px);border:1px solid #fffc;border-radius:24px;background:linear-gradient(150deg,#ffffffd9,#f3ecfbb3);box-shadow:0 12px 32px #6a52821a}
+.wx-period--noon{background:linear-gradient(150deg,#ffffffd9,#eaf3fbb8)}
+.wx-period-head{display:flex;align-items:center;gap:12px}
+.wx-period-head h3{font-size:clamp(1.02rem,2vw,1.2rem);font-weight:700;color:#513354;line-height:1.4;margin:0}
+.wx-time{color:var(--muted);font-size:.8rem;line-height:1.5;margin:0}
+.wx-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 6px 18px #6a528222;color:#8a64d8}
+.wx-period--noon .wx-icon{color:#d9a35e}
+.wx-icon svg{width:30px;height:30px}
+.wx-temp{font:500 clamp(2.6rem,6.4vw,3.7rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--ink);margin:.38em 0 .1em}
+.wx-temp small{font-size:.42em;letter-spacing:0;color:var(--muted);margin-left:.15em}
+.wx-sky{color:#5d4a68;font-weight:600;font-size:.92rem;margin:0 0 .9em;min-height:1.5em}
+.wx-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.wx-facts div{padding:9px 12px;border-radius:14px;background:#ffffffb3}
+.wx-facts dt{font-size:.74rem;color:var(--muted);line-height:1.4}
+.wx-facts dd{margin:2px 0 0;font-weight:700;color:#3c2a47;font-size:.98rem}
+.wx-note{margin:clamp(14px,2.4vw,22px) 0 0;color:var(--muted);font-size:.86rem;line-height:1.7;text-align:center}
+.wx-retry{display:flex;margin:4px auto 0}
+.wx-retry[hidden]{display:none}
+.wx-venue{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.6vw,26px);align-items:start;max-width:960px;margin:clamp(16px,3vw,30px) auto 0;padding:clamp(18px,3vw,32px);border:1px solid #fffc;border-radius:clamp(22px,3.2vw,32px);background:linear-gradient(139deg,#fffc,#f8edf6b8);box-shadow:0 14px 40px #7757831a}
+.wx-venue-mark{display:grid;place-items:center;width:clamp(56px,8vw,72px);height:clamp(56px,8vw,72px);border-radius:50%;background:linear-gradient(150deg,#f3ecfb,#e4f0fa);color:#825f86}
+.wx-venue-mark svg{width:60%;height:60%}
+.wx-venue-copy h3{font-size:clamp(1.08rem,2.3vw,1.45rem);font-weight:700;color:#513354;line-height:1.5;margin:0 0 .25em}
+.wx-venue-copy > p{color:#5d4a68;margin:0}
+.wx-tips{margin:.7em 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.wx-tips li{position:relative;padding-left:22px;color:#4a3852;line-height:1.65}
+.wx-tips li::before{content:"✦";position:absolute;left:2px;top:.05em;color:#b39ad8;font-size:.85em}
+.wx-live-tip{margin:.9em 0 0;padding:10px 14px;border-radius:14px;background:#eef5fb;color:#2f5574;font-weight:600;line-height:1.6}
+.wx-credit{margin:clamp(14px,2.4vw,22px) auto 0;text-align:center;font-size:.76rem;color:var(--muted)}
+.wx-credit a{color:inherit;text-underline-offset:.25em}
+@media (max-width:640px){
+  .wx-periods{grid-template-columns:1fr}
+  .wx-venue{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .wx-tips li{text-align:left}
+  .wx-status{justify-content:center;text-align:center}
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('weather');
+  if (!root) return;
+  const LAT = 15.3203, LON = 103.8569, TZ = 'Asia/Bangkok', DAY = '2027-01-09';
+  const EVENT_MS = Date.parse('2027-01-09T00:00:00+07:00');
+  const MORNING = [6, 7, 8, 9, 10, 11], NOON = [12, 13];
+  const CACHE_KEY = 'aoyaef-weather-v1';
+  const $ = id => document.getElementById(id);
+
+  const ICONS = {
+    sun: '<svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="5.5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2.1 2.1M22.4 22.4l2.1 2.1M7.5 24.5l2.1-2.1M22.4 9.6l2.1-2.1"/></g></svg>',
+    partly: '<svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v2M3.5 12h2M6 6l1.4 1.4M18 6l-1.4 1.4"/><path d="M11 25h13a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 11 25Z"/></g></svg>',
+    cloud: '<svg viewBox="0 0 32 32"><path d="M9 24h15a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2A4 4 0 0 0 9 24Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    rain: '<svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2A4 4 0 0 0 9 19Z"/><path d="M11 23l-1.5 3M17 23l-1.5 3M23 23l-1.5 3"/></g></svg>',
+    storm: '<svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2A4 4 0 0 0 9 19Z"/><path d="M17 21l-3 5h4l-3 4"/></g></svg>',
+    fog: '<svg viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h20M4 17h24M7 22h18"/></g></svg>'
+  };
+
+  function sky(code) {
+    if (code == null) return { icon: 'partly', text: '' };
+    if (code === 0) return { icon: 'sun', text: 'ท้องฟ้าแจ่มใส' };
+    if (code <= 2) return { icon: 'partly', text: 'มีเมฆบางส่วน' };
+    if (code === 3) return { icon: 'cloud', text: 'เมฆมาก' };
+    if (code === 45 || code === 48) return { icon: 'fog', text: 'มีหมอก' };
+    if (code >= 95) return { icon: 'storm', text: 'มีฝนฟ้าคะนอง' };
+    if (code >= 51) return { icon: 'rain', text: 'มีฝน' };
+    return { icon: 'partly', text: 'มีเมฆบางส่วน' };
+  }
+
+  const round = n => Math.round(n);
+  const fmtRange = (a, b) => round(a) === round(b) ? `${round(a)}°` : `${round(a)}–${round(b)}°`;
+  const thaiDate = ms => new Date(ms).toLocaleString('th-TH', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+  const daysUntil = () => Math.ceil((EVENT_MS - Date.now()) / 86400000);
+
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function writeCache(value) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  function pick(hourly, hours) {
+    const idx = [];
+    hourly.time.forEach((t, i) => { if (t.startsWith(DAY) && hours.includes(+t.slice(11, 13))) idx.push(i); });
+    return idx;
+  }
+
+  async function loadForecast() {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code' +
+      '&timezone=' + encodeURIComponent(TZ) + '&start_date=' + DAY + '&end_date=' + DAY;
+    const data = await getJSON(url);
+    const h = data && data.hourly;
+    if (!h || !h.time || !h.time.length) throw new Error('no forecast');
+    const period = hours => {
+      const idx = pick(h, hours);
+      if (!idx.length || idx.some(i => h.temperature_2m[i] == null)) throw new Error('incomplete');
+      const vals = k => idx.map(i => h[k][i]).filter(v => v != null);
+      const codes = vals('weather_code');
+      const probs = vals('precipitation_probability');
+      return {
+        tMin: Math.min(...vals('temperature_2m')), tMax: Math.max(...vals('temperature_2m')),
+        feelMax: Math.max(...vals('apparent_temperature')),
+        rainProb: probs.length ? Math.max(...probs) : null,
+        rainMm: vals('precipitation').reduce((a, b) => a + b, 0),
+        code: codes.length ? Math.max(...codes) : null
+      };
+    };
+    return { morning: period(MORNING), noon: period(NOON) };
+  }
+
+  async function loadClimate() {
+    const years = Array.from({ length: 10 }, (_, i) => 2016 + i);
+    const results = await Promise.all(years.map(y => getJSON(
+      'https://archive-api.open-meteo.com/v1/archive?latitude=' + LAT + '&longitude=' + LON +
+      '&start_date=' + y + '-01-06&end_date=' + y + '-01-12' +
+      '&hourly=temperature_2m,apparent_temperature,precipitation&timezone=' + encodeURIComponent(TZ)
+    ).catch(() => null)));
+    const ok = results.filter(r => r && r.hourly && r.hourly.time);
+    if (ok.length < 3) throw new Error('no climate');
+    const sum = {}, cnt = {};
+    let days = 0, wetMorning = 0, wetNoon = 0;
+    ok.forEach(r => {
+      const h = r.hourly, byDay = {};
+      h.time.forEach((t, i) => {
+        const hr = +t.slice(11, 13), d = t.slice(0, 10);
+        if (h.temperature_2m[i] == null) return;
+        ['temperature_2m', 'apparent_temperature'].forEach(k => {
+          const key = k + hr;
+          sum[key] = (sum[key] || 0) + h[k][i];
+          cnt[key] = (cnt[key] || 0) + 1;
+        });
+        byDay[d] = byDay[d] || { m: 0, n: 0 };
+        if (MORNING.includes(hr)) byDay[d].m += h.precipitation[i] || 0;
+        if (NOON.includes(hr)) byDay[d].n += h.precipitation[i] || 0;
+      });
+      Object.values(byDay).forEach(v => { days++; if (v.m >= 0.5) wetMorning++; if (v.n >= 0.5) wetNoon++; });
+    });
+    const avg = (k, hr) => cnt[k + hr] ? sum[k + hr] / cnt[k + hr] : null;
+    const period = (hours, wet) => {
+      const t = hours.map(hr => avg('temperature_2m', hr)).filter(v => v != null);
+      const f = hours.map(hr => avg('apparent_temperature', hr)).filter(v => v != null);
+      return { tMin: Math.min(...t), tMax: Math.max(...t), feelMax: Math.max(...f), wetShare: days ? wet / days : 0 };
+    };
+    return { morning: period(MORNING, wetMorning), noon: period(NOON, wetNoon), years: ok.length };
+  }
+
+  function setIcon(el, name) { el.innerHTML = ICONS[name] || ICONS.partly; }
+
+  function render(state) {
+    const { mode, data, ts } = state;
+    const badge = $('wxBadge');
+    badge.dataset.mode = mode;
+    const left = daysUntil();
+    if (mode === 'climate') badge.textContent = 'ค่าเฉลี่ยจากข้อมูลย้อนหลัง';
+    else if (mode === 'forecast') badge.textContent = left > 0 ? 'พยากรณ์ล่าสุด · อีก ' + left + ' วันถึงวันงาน' : 'พยากรณ์วันงาน';
+    else badge.textContent = 'สภาพอากาศวันงาน';
+    $('wxUpdated').textContent = 'อัปเดตล่าสุด ' + thaiDate(ts);
+
+    [['Morning', data.morning], ['Noon', data.noon]].forEach(([key, p]) => {
+      $('wx' + key + 'Temp').innerHTML = fmtRange(p.tMin, p.tMax) + '<small>C</small>';
+      $('wx' + key + 'Feel').textContent = 'สูงสุดราว ' + round(p.feelMax) + '°C';
+      if (mode === 'climate') {
+        const pct = round(p.wetShare * 100);
+        setIcon($('wx' + key + 'Icon'), pct >= 30 ? 'rain' : (key === 'Noon' ? 'sun' : 'partly'));
+        $('wx' + key + 'Sky').textContent = pct < 10 ? 'ส่วนใหญ่ฝนไม่ตก' : 'มีฝนบ้างในบางปี';
+        $('wx' + key + 'RainLabel').textContent = 'วันที่มีฝนในอดีต';
+        $('wx' + key + 'Rain').textContent = pct < 1 ? 'แทบไม่มี' : 'ราว ' + pct + '%';
+      } else {
+        const s = sky(p.code);
+        setIcon($('wx' + key + 'Icon'), s.icon);
+        $('wx' + key + 'Sky').textContent = s.text || ' ';
+        $('wx' + key + 'RainLabel').textContent = mode === 'actual' ? 'ปริมาณฝน' : 'โอกาสฝน';
+        $('wx' + key + 'Rain').textContent = mode === 'actual' || p.rainProb == null
+          ? (p.rainMm >= 0.1 ? p.rainMm.toFixed(1) + ' มม.' : 'ไม่มีฝน')
+          : p.rainProb + '%';
+      }
+    });
+
+    const note = $('wxNote');
+    if (mode === 'climate' && left <= 15) {
+      note.textContent = 'ตอนนี้ยังโหลดพยากรณ์ของวันงานไม่ได้ จึงแสดงค่าเฉลี่ยของวันที่ 6–12 มกราคม ย้อนหลัง ' + data.years + ' ปีไว้ก่อน ลองเปิดหน้านี้ใหม่อีกครั้งภายหลัง';
+    } else if (mode === 'climate') {
+      note.textContent = 'ยังไม่ถึงช่วงที่พยากรณ์ล่วงหน้าได้ จึงแสดงค่าเฉลี่ยของวันที่ 6–12 มกราคม ย้อนหลัง ' + data.years +
+        ' ปี พยากรณ์ของวันงานจะขึ้นแทนอัตโนมัติตั้งแต่ราววันที่ 25 ธันวาคม 2569' + (left > 16 ? ' (อีก ' + (left - 15) + ' วัน)' : '');
+    } else if (mode === 'forecast') {
+      note.textContent = left > 5
+        ? 'พยากรณ์ล่วงหน้าหลายวันยังคลาดเคลื่อนได้ ตัวเลขจะแม่นยำขึ้นเมื่อใกล้วันงาน'
+        : 'พยากรณ์ช่วงใกล้วันงาน มีความแม่นยำค่อนข้างสูง';
+    } else {
+      note.textContent = 'ขอบคุณทุกท่านที่มาร่วมงานในวันนั้น';
+    }
+
+    const tips = [];
+    if (data.morning.tMin <= 20) tips.push('เช้าตรู่อากาศเย็นราว ' + round(data.morning.tMin) + '°C');
+    if (data.noon.feelMax >= 32) tips.push('ช่วงเที่ยงรู้สึกร้อนราว ' + round(data.noon.feelMax) + '°C');
+    const wet = mode === 'climate'
+      ? Math.max(data.morning.wetShare, data.noon.wetShare) >= 0.3
+      : Math.max(data.morning.rainProb || 0, data.noon.rainProb || 0) >= 40;
+    if (wet && mode !== 'actual') tips.push('มีโอกาสฝน พกร่มติดรถไว้ด้วย');
+    const live = $('wxLiveTip');
+    live.hidden = !tips.length || mode === 'actual';
+    live.textContent = tips.join(' · ');
+    $('wxRetry').hidden = true;
+  }
+
+  function renderError() {
+    const badge = $('wxBadge');
+    badge.dataset.mode = 'error';
+    badge.textContent = 'ยังโหลดข้อมูลสภาพอากาศไม่ได้';
+    $('wxNote').textContent = 'อาจเป็นเพราะสัญญาณอินเทอร์เน็ต ลองโหลดอีกครั้งภายหลัง';
+    $('wxRetry').hidden = false;
+  }
+
+  let busy = false;
+  async function update(force) {
+    if (busy) return;
+    busy = true;
+    const left = daysUntil();
+    const wantForecast = left <= 15 && left >= -60;
+    const cached = readCache();
+    const maxAge = wantForecast ? 60 * 60 * 1000 : 3 * 24 * 60 * 60 * 1000;
+    const cacheMode = wantForecast ? ['forecast', 'actual'] : ['climate'];
+    if (!force && cached && cacheMode.includes(cached.mode) && Date.now() - cached.ts < maxAge) {
+      render(cached); busy = false; return;
+    }
+    try {
+      let state = null;
+      if (wantForecast) {
+        try { state = { mode: left <= 0 ? 'actual' : 'forecast', data: await loadForecast(), ts: Date.now() }; }
+        catch (e) { state = null; }
+      }
+      if (!state) state = { mode: 'climate', data: await loadClimate(), ts: Date.now() };
+      writeCache(state);
+      render(state);
+    } catch (e) {
+      if (cached && cached.data) render(cached); else renderError();
+    } finally {
+      busy = false;
+    }
+  }
+
+  $('wxRetry').addEventListener('click', () => update(true));
+  ['Morning', 'Noon'].forEach(k => setIcon($('wx' + k + 'Icon'), k === 'Noon' ? 'sun' : 'partly'));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); update(false); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(root);
+  } else {
+    update(false);
+  }
+})();
+</script>
+<!-- ===== /Weather & Venue ===== -->
 
       <section id="rsvp" class="section" aria-labelledby="rsvpHeading">
     <div class="section-shell rsvp-layout">
@@ -7633,6 +7981,10 @@ window.weddingMedia = {
   let scheduleBand = null;
   let nextScheduleCheck = 0;
   let verticalTouch = null;
+  // [เพิ่ม] เลื่อนวนต่อเนื่อง: ถึงท้ายหน้า Thank You แล้วพักให้ดูเครดิต จากนั้นกลับหน้าแรกและเลื่อนต่อ
+  let loopTimer = 0;
+  const loopDwell = 6000;    // พักที่หน้า Thank You
+  const coverDwell = 3500;   // พักที่หน้าแรกก่อนเริ่มรอบใหม่
 
   const watchBlockers = 'MutationObserver' in window ? new MutationObserver(() => refresh()) : null;
 
@@ -7785,6 +8137,31 @@ window.weddingMedia = {
     return Math.max(0, scrollingRoot.scrollHeight - (scrollingRoot.clientHeight || window.innerHeight));
   }
 
+  // [เพิ่ม] เลื่อนวนต่อเนื่อง
+  function scheduleLoop() {
+    if (loopTimer || !enabled) return;
+    loopTimer = window.setTimeout(() => {
+      loopTimer = 0;
+      // ยกเลิกถ้าแขกปิดเลื่อนอัตโนมัติ เลื่อนขึ้นเอง หรือมีหน้าต่าง/วิดีโอค้างอยู่ รอบหน้าจะตั้งใหม่เองเมื่อกลับมาถึงท้ายหน้า
+      if (!enabled || button.dataset.state !== 'waiting' || window.scrollY < maxScroll() - 2 || isBlocked()) return;
+      window.weddingGallery?.stopTour?.();
+      // ให้แกลเลอรีเริ่มทัวร์จากแท็บแรกและภาพแรกเหมือนรอบแรก
+      const firstTab = document.querySelector('#gallery [data-gallery-tab]');
+      if (firstTab && firstTab.getAttribute('aria-selected') !== 'true') firstTab.click();
+      document.querySelectorAll('#gallery .gallery-panel').forEach(panel => { panel.scrollLeft = 0; });
+      galleryTouring = false;
+      galleryDone = false;
+      nextGalleryCheck = 0;
+      resetLensVisit();
+      scheduleBand = null;
+      stopFrame();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      position = 0;
+      idleUntil = performance.now() + coverDwell;
+      refresh();
+    }, loopDwell);
+  }
+
   function step(time) {
     frame = 0;
     if (!enabled || button.dataset.state !== 'moving') return;
@@ -7821,6 +8198,7 @@ window.weddingMedia = {
     if (position >= scrollLimit) {
       stopFrame();
       paint('waiting');
+      scheduleLoop();   // [เพิ่ม] เลื่อนวนต่อเนื่อง
       return;
     }
     frame = window.requestAnimationFrame(step);
@@ -7849,6 +8227,7 @@ window.weddingMedia = {
     if (window.scrollY >= scrollLimit - 1) {
       stopFrame();
       paint('waiting');
+      scheduleLoop();   // [เพิ่ม] เลื่อนวนต่อเนื่อง
       return;
     }
     paint('moving');
