@@ -5055,6 +5055,30 @@ window.weddingFallbacks = (() => { let cache = null; return () => { if (cache) r
         <p id="videoWishStatus" class="video-wish-status" role="status" aria-live="polite" data-state="idle"></p>
         <p id="videoWishOversize" class="video-wish-oversize" hidden><a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd_893LkN7eTxxXHmqjoYeBbMHWSpuvTxez7roAZiO7txSt8Q/viewform" target="_blank" rel="noopener noreferrer">ส่งไฟล์ผ่าน Google Form</a></p>
       </form>
+      <!-- ===== LINE OA (inserted block) ===== -->
+      <aside class="video-wish-card line-oa-card" aria-labelledby="lineOaHeading">
+        <span class="video-wish-medallion line-oa-medallion" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5C9.4 5 4 9.3 4 14.6c0 4.7 4.2 8.6 9.9 9.4-.2 1.3-.8 2.6-1.6 3.6 2.6-.5 5.1-2 6.7-3.7C24.6 23.1 28 19.2 28 14.6 28 9.3 22.6 5 16 5Z"/><circle cx="11" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="14.6" r=".9" fill="currentColor" stroke="none"/><circle cx="21" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <h3 id="lineOaHeading">ส่งรูปและวิดีโอผ่าน LINE</h3>
+        <p>เพิ่มเพื่อน LINE ของบ่าวสาว แล้วส่งรูป วิดีโอ หรือคำอวยพรถึงเราได้ทุกเมื่อ ทั้งก่อนวันงานและในวันงาน</p>
+        <p class="line-oa-name" lang="en">Aoy &amp; Aef Wedding</p>
+        <a class="button line-oa-btn" href="https://line.me/R/ti/p/@zcy9986y" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>
+          เพิ่มเพื่อนใน LINE
+        </a>
+      </aside>
+      <style>
+      .line-oa-card{display:grid;justify-items:center;text-align:center;align-content:start}
+      .line-oa-card .line-oa-medallion{color:#06a14a}
+      .line-oa-card p{margin:.5em 0 0}
+      .line-oa-card .line-oa-name{margin-top:.8em;font:600 1.15rem/1.3 var(--sans);color:#513759;letter-spacing:.01em}
+      .line-oa-card .line-oa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;margin-top:1em;padding:.55em 1.35em;border:1px solid #06C755;border-radius:999px;background:#06C755;color:#fff;font-weight:700;font-size:.98rem;text-decoration:none;box-shadow:0 7px 17px #06c75533}
+      .line-oa-card .line-oa-btn:hover{background:#05b14b;border-color:#05b14b}
+      .line-oa-card .line-oa-btn:focus-visible{outline:2px solid #513759;outline-offset:3px}
+      .line-oa-card .line-oa-btn svg{width:22px;height:22px;flex:none}
+      </style>
+      <!-- ===== /LINE OA ===== -->
     </div>
   </div>
   <iframe id="videoWishFrame" name="weddingVideoReceipt" title="สถานะการรับวิดีโอ" hidden></iframe>
@@ -7985,6 +8009,9 @@ window.weddingMedia = {
   let loopTimer = 0;
   const loopDwell = 6000;    // พักที่หน้า Thank You
   const coverDwell = 3500;   // พักที่หน้าแรกก่อนเริ่มรอบใหม่
+  let loopEndY = 0;          // [เพิ่ม] ตำแหน่งท้ายหน้าที่เลื่อนถึงจริง
+  let stallY = -1;           // [เพิ่ม] กันค้างท้ายหน้าบนมือถือ
+  let stallSince = 0;
 
   const watchBlockers = 'MutationObserver' in window ? new MutationObserver(() => refresh()) : null;
 
@@ -8008,6 +8035,8 @@ window.weddingMedia = {
     lastFrame = null;
     motionAge = 0;
     lastTarget = null;
+    stallY = -1;       // [เพิ่ม]
+    stallSince = 0;    // [เพิ่ม]
   }
 
   function visibleViewport() {
@@ -8134,16 +8163,19 @@ window.weddingMedia = {
   }
 
   function maxScroll() {
-    return Math.max(0, scrollingRoot.scrollHeight - (scrollingRoot.clientHeight || window.innerHeight));
+    // [แก้] บนมือถือ แถบเบราว์เซอร์หุบแล้ว innerHeight สูงกว่า clientHeight จึงต้องใช้ค่าที่สูงกว่า ไม่อย่างนั้นจะเลื่อนไม่ถึงจุดจบ
+    const view = Math.max(scrollingRoot.clientHeight || 0, window.innerHeight || 0);
+    return Math.max(0, scrollingRoot.scrollHeight - view);
   }
 
   // [เพิ่ม] เลื่อนวนต่อเนื่อง
   function scheduleLoop() {
     if (loopTimer || !enabled) return;
+    loopEndY = window.scrollY;   // [เพิ่ม]
     loopTimer = window.setTimeout(() => {
       loopTimer = 0;
       // ยกเลิกถ้าแขกปิดเลื่อนอัตโนมัติ เลื่อนขึ้นเอง หรือมีหน้าต่าง/วิดีโอค้างอยู่ รอบหน้าจะตั้งใหม่เองเมื่อกลับมาถึงท้ายหน้า
-      if (!enabled || button.dataset.state !== 'waiting' || window.scrollY < maxScroll() - 2 || isBlocked()) return;
+      if (!enabled || button.dataset.state !== 'waiting' || window.scrollY < loopEndY - 40 || isBlocked()) return;   // [แก้] เผื่อแถบเบราว์เซอร์มือถือขยับ
       window.weddingGallery?.stopTour?.();
       // ให้แกลเลอรีเริ่มทัวร์จากแท็บแรกและภาพแรกเหมือนรอบแรก
       const firstTab = document.querySelector('#gallery [data-gallery-tab]');
@@ -8155,7 +8187,7 @@ window.weddingMedia = {
       resetLensVisit();
       scheduleBand = null;
       stopFrame();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }   // [แก้] เบราว์เซอร์เก่าบางตัวไม่รู้จัก instant
       position = 0;
       idleUntil = performance.now() + coverDwell;
       refresh();
@@ -8177,6 +8209,17 @@ window.weddingMedia = {
     // Layout and the mobile browser chrome can advance the native scroll
     // offset without a guest gesture. Rebase without starting the idle hold.
     const actual = Math.max(0, window.scrollY);
+    // [เพิ่ม] มือถือบางรุ่นเลื่อนไม่ถึงค่าที่คำนวณ ถ้าหน้าไม่ขยับแล้วเกือบ 1 วินาทีตอนใกล้ท้ายหน้า ให้ถือว่าถึงท้ายหน้า
+    if (actual > stallY + .5) {
+      stallY = actual;
+      stallSince = time;
+    } else if (motionAge > accelerationTime && time - stallSince > 900 &&
+        actual >= maxScroll() - Math.max(160, window.innerHeight * .25)) {
+      stopFrame();
+      paint('waiting');
+      scheduleLoop();
+      return;
+    }
     if (lastTarget === null || Math.abs(actual - lastTarget) > 2) {
       position = Math.min(scrollLimit, actual);
       lastTarget = Math.round(actual);
