@@ -7351,7 +7351,7 @@ const BGM_FILES = [...new Set(location.protocol === 'file:'
 // second recording, also beside index.html
 const SONG2_FILES = [...new Set([new URL('./thinking-out-loud.m4a', document.baseURI).href, new URL('thinking-out-loud.m4a', PUBLIC_MEDIA_BASE).href])];
 // Isan songs, also beside index.html, in playing order
-const ISAN_FILES = ['rak-bao-isan-tai.m4a', 'bun-phala.m4a']
+const ISAN_FILES = ['bun-phala.m4a', 'rak-bao-isan-tai.m4a']
   .map(name => [...new Set([new URL('./' + name, document.baseURI).href, new URL(name, PUBLIC_MEDIA_BASE).href])]);
 const TRACK_FILES = [BGM_FILES, SONG2_FILES, ...ISAN_FILES];
 const audioEl = $('#weddingBgm');
@@ -7367,8 +7367,8 @@ const musicMute = $('#musicMuteBtn');
 const PLAYLIST = [
   { title: PRIMARY_SONG, mode: 'track', track: 0 },
   { title: 'Thinking Out Loud - Ed Sheeran', mode: 'track', track: 1 },
-  { title: 'รักบ่าวอีสานใต้ - จินตหรา พูนลาภ', mode: 'track', track: 2 },
-  { title: 'บุญผลา - ไมค์ ภิรมย์พร', mode: 'track', track: 3 },
+  { title: 'บุญผลา - ไมค์ ภิรมย์พร', mode: 'track', track: 2 },
+  { title: 'รักบ่าวอีสานใต้ - จินตหรา พูนลาภ', mode: 'track', track: 3 },
   { title: 'Romantic Piano (บรรเลงเปียโน)', mode: 'piano' }
 ];
 const playlistButtons = PLAYLIST.map((song, index) => {
